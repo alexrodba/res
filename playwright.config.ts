@@ -14,9 +14,10 @@ export default defineConfig({
     baseURL: origin,
     trace: 'retain-on-failure',
   },
+  // A file named *.desktop.spec.ts or *.mobile.spec.ts runs on that screen only.
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', testIgnore: '**/*.mobile.spec.ts', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', testIgnore: '**/*.desktop.spec.ts', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
     command: `npx astro preview --port ${port} --host 127.0.0.1`,
