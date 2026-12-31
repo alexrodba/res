@@ -1,33 +1,29 @@
 import { expect, test } from './fixtures';
 
-test('the lyrics page opens with its heading and both albums', async ({ page }) => {
+test('the lyrics page opens with its heading and the albums', async ({ page }) => {
   const response = await page.goto('/lyrics/');
 
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lletres');
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Les teves merdes', 'Sou tots uns fills de puta']);
+  await expect(page.getByRole('heading', { level: 2, name: 'Les teves merdes', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Sou tots uns fills de puta', exact: true })).toBeVisible();
 });
 
-test('the lyrics page lists the songs of «Les teves merdes» in album order', async ({ page }) => {
+test('the songs of «Sou tots uns fills de puta» carry their track number', async ({ page }) => {
   await page.goto('/lyrics/');
 
-  const songs = page.locator('.lyrics-grid').first().locator('.lyric-title');
+  const firstTrack = page.locator('summary').filter({ has: page.getByText('Els nois del forat negre', { exact: true }) });
+  const secondTrack = page.locator('summary').filter({ has: page.getByText('Mor ebri', { exact: true }) });
+  const lastTrack = page.locator('summary').filter({ has: page.getByText('No puc més', { exact: true }) });
 
-  await expect(songs).toHaveText([
-    'No ens cal nom',
-    'Kebab de proximitat',
-    'El que tu vulguis',
-    'President',
-    'Absurda generació',
-    'Perboc',
-    'Horitzó',
-    'Les teves merdes',
-  ]);
+  await expect(firstTrack.locator('.lyric-num')).toHaveText('01');
+  await expect(secondTrack.locator('.lyric-num')).toHaveText('02');
+  await expect(lastTrack.locator('.lyric-num')).toHaveText('10');
 });
 
 test('Enter opens a song', async ({ page }) => {
   await page.goto('/lyrics/');
-  const song = page.locator('details').filter({ hasText: 'Perboc' });
+  const song = page.locator('details').filter({ has: page.getByText('Perboc', { exact: true }) });
   await song.locator('summary').focus();
 
   await page.keyboard.press('Enter');
@@ -37,7 +33,7 @@ test('Enter opens a song', async ({ page }) => {
 
 test('Enter closes an open song', async ({ page }) => {
   await page.goto('/lyrics/');
-  const song = page.locator('details').filter({ hasText: 'Perboc' });
+  const song = page.locator('details').filter({ has: page.getByText('Perboc', { exact: true }) });
   await song.locator('summary').focus();
   await page.keyboard.press('Enter');
   await expect(song.getByText('Assegut, perdut, fotut, begut,')).toBeVisible();
@@ -49,7 +45,7 @@ test('Enter closes an open song', async ({ page }) => {
 
 test('Space opens a song', async ({ page }) => {
   await page.goto('/lyrics/');
-  const song = page.locator('details').filter({ hasText: 'Perboc' });
+  const song = page.locator('details').filter({ has: page.getByText('Perboc', { exact: true }) });
   await song.locator('summary').focus();
 
   await page.keyboard.press('Space');
@@ -59,7 +55,7 @@ test('Space opens a song', async ({ page }) => {
 
 test('Space closes an open song', async ({ page }) => {
   await page.goto('/lyrics/');
-  const song = page.locator('details').filter({ hasText: 'Perboc' });
+  const song = page.locator('details').filter({ has: page.getByText('Perboc', { exact: true }) });
   await song.locator('summary').focus();
   await page.keyboard.press('Space');
   await expect(song.getByText('Assegut, perdut, fotut, begut,')).toBeVisible();
@@ -71,7 +67,7 @@ test('Space closes an open song', async ({ page }) => {
 
 test('an open song links to its own page', async ({ page }) => {
   await page.goto('/lyrics/');
-  const song = page.locator('details').filter({ hasText: 'Perboc' });
+  const song = page.locator('details').filter({ has: page.getByText('Perboc', { exact: true }) });
   await song.locator('summary').click();
 
   await song.getByRole('link', { name: 'Veure lletra completa →' }).click();

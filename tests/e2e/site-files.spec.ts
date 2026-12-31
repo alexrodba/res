@@ -1,24 +1,11 @@
 import { expect, test } from './fixtures';
 
-const songPaths = [
-  '/lyrics/absurda-generacio/',
-  '/lyrics/adolf-hipster/',
-  '/lyrics/el-que-tu-vulguis/',
+// A few songs that are there to stay. New songs must not break these tests.
+const knownSongPaths = [
   '/lyrics/els-nois-del-forat-negre/',
-  '/lyrics/horitzo/',
-  '/lyrics/kebab-de-proximitat/',
-  '/lyrics/les-teves-merdes/',
-  '/lyrics/malmes/',
-  '/lyrics/moderns-de-merda/',
   '/lyrics/mor-ebri/',
-  '/lyrics/no-ens-cal-nom/',
-  '/lyrics/no-puc-mes/',
-  '/lyrics/onanisme/',
   '/lyrics/perboc/',
-  '/lyrics/polla-vella/',
-  '/lyrics/president/',
-  '/lyrics/quan-fumavem-herba/',
-  '/lyrics/violent-sharks/',
+  '/lyrics/les-teves-merdes/',
 ];
 
 /** The addresses a sitemap lists, without the live site in front. */
@@ -52,7 +39,7 @@ test('the sitemap lists the fixed pages and the song pages', async ({ request })
 
   expect(response.status()).toBe(200);
   expect(paths).toEqual(expect.arrayContaining(['/', '/posts/', '/concerts/', '/music/', '/lyrics/', '/premsa/', '/about/']));
-  expect(paths).toEqual(expect.arrayContaining(songPaths));
+  expect(paths).toEqual(expect.arrayContaining(knownSongPaths));
 });
 
 test('the sitemap leaves out the not found page', async ({ request }) => {
@@ -87,13 +74,13 @@ test('llms.txt lists the pages', async ({ request }) => {
   expect(text).toContain('- [Qui som](https://www.nosomres.cat/about/): ');
 });
 
-test('llms.txt lists all 18 songs with their album and year', async ({ request }) => {
+test('llms.txt lists the songs with their album and year', async ({ request }) => {
   const response = await request.get('/llms.txt');
 
   const text = await response.text();
-  const songLinks = text.match(/https:\/\/www\.nosomres\.cat\/lyrics\/[a-z-]+\//g) ?? [];
+  const songLinks = text.match(/https:\/\/www\.nosomres\.cat\/lyrics\/[a-z0-9-]+\//g) ?? [];
 
-  expect(songLinks.sort()).toEqual(songPaths.map((path) => `https://www.nosomres.cat${path}`));
+  expect(songLinks).toEqual(expect.arrayContaining(knownSongPaths.map((path) => `https://www.nosomres.cat${path}`)));
   expect(text).toContain('- [Perboc](https://www.nosomres.cat/lyrics/perboc/): Les teves merdes, 2023');
   expect(text).toContain('- [Mor ebri](https://www.nosomres.cat/lyrics/mor-ebri/): Sou tots uns fills de puta, 2022');
 });

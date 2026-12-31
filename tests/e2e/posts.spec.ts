@@ -10,7 +10,7 @@ test('the news page opens with its heading', async ({ page }) => {
 test('a news card shows the month, the title and the summary of its post', async ({ page }) => {
   await page.goto('/posts/');
 
-  const card = page.getByRole('article').filter({ hasText: 'No som RES! — la refundació' });
+  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'No som RES! — la refundació', exact: true }) });
 
   await expect(card.getByRole('heading', { level: 2 })).toHaveText('No som RES! — la refundació');
   await expect(card).toContainText('Juliol 2026');
@@ -19,7 +19,7 @@ test('a news card shows the month, the title and the summary of its post', async
 
 test('a news card opens its post', async ({ page }) => {
   await page.goto('/posts/');
-  const card = page.getByRole('article').filter({ hasText: 'No som RES! — la refundació' });
+  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'No som RES! — la refundació', exact: true }) });
 
   await card.getByRole('link', { name: 'Llegir la història' }).click();
 
@@ -29,7 +29,7 @@ test('a news card opens its post', async ({ page }) => {
 
 test('a news card about an album links to Spotify in a new tab', async ({ page }) => {
   await page.goto('/posts/');
-  const card = page.getByRole('article').filter({ hasText: 'Segon àlbum disponible' });
+  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Segon àlbum disponible', exact: true }) });
 
   const link = card.getByRole('link', { name: "Escolta'l a Spotify" });
 

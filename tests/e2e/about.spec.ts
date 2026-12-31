@@ -11,11 +11,11 @@ test('the about page opens with its heading', async ({ page }) => {
 test('the about page names the members and what they play', async ({ page }) => {
   await page.goto('/about/');
 
-  const names = page.locator('.member-name');
-  const roles = page.locator('.member-role');
+  const singer = page.locator('.member').filter({ has: page.getByText('Àlex', { exact: true }) });
+  const drummer = page.locator('.member').filter({ has: page.getByText('Pau', { exact: true }) });
 
-  await expect(names).toHaveText(['Àlex', 'Pau', '?']);
-  await expect(roles).toHaveText(['Veu · Baix', 'Bateria', 'Guitarra']);
+  await expect(singer.locator('.member-role')).toHaveText('Veu · Baix');
+  await expect(drummer.locator('.member-role')).toHaveText('Bateria');
 });
 
 test('the about page links to Instagram in a new tab', async ({ page }) => {

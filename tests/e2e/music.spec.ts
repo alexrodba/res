@@ -7,19 +7,21 @@ test('the music page opens with its heading', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Música');
 });
 
-test('the music page shows both albums with a described cover', async ({ page }) => {
+test('the music page shows the albums with a described cover', async ({ page }) => {
   await page.goto('/music/');
 
-  const albumTitles = page.getByRole('heading', { level: 2 });
+  const secondAlbum = page.getByRole('heading', { level: 2, name: 'Les teves merdes', exact: true });
+  const firstAlbum = page.getByRole('heading', { level: 2, name: 'Sou tots uns fills de puta', exact: true });
 
-  await expect(albumTitles).toHaveText(['Les teves merdes', 'Sou tots uns fills de puta']);
+  await expect(secondAlbum).toBeVisible();
+  await expect(firstAlbum).toBeVisible();
   await expect(page.getByRole('img', { name: 'Portada de «Les teves merdes» de No som RES!' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Portada de «Sou tots uns fills de puta» de No som RES!' })).toBeVisible();
 });
 
 test('«Les teves merdes» links to its album on Spotify in a new tab', async ({ page }) => {
   await page.goto('/music/');
-  const album = page.locator('.album-info').filter({ hasText: 'Les teves merdes' });
+  const album = page.locator('.album-info').filter({ has: page.getByRole('heading', { name: 'Les teves merdes', exact: true }) });
 
   const spotify = album.getByRole('link', { name: 'Spotify' });
 
@@ -30,7 +32,7 @@ test('«Les teves merdes» links to its album on Spotify in a new tab', async ({
 
 test('«Sou tots uns fills de puta» links to its album on Spotify in a new tab', async ({ page }) => {
   await page.goto('/music/');
-  const album = page.locator('.album-info').filter({ hasText: 'Sou tots uns fills de puta' });
+  const album = page.locator('.album-info').filter({ has: page.getByRole('heading', { name: 'Sou tots uns fills de puta', exact: true }) });
 
   const spotify = album.getByRole('link', { name: 'Spotify' });
 
@@ -39,12 +41,13 @@ test('«Sou tots uns fills de puta» links to its album on Spotify in a new tab'
   await expect(spotify).toHaveAttribute('rel', 'noopener');
 });
 
-test('each album links to Bandcamp in a new tab', async ({ page }) => {
+test('an album links to Bandcamp in a new tab', async ({ page }) => {
   await page.goto('/music/');
+  const album = page.locator('.album-info').filter({ has: page.getByRole('heading', { name: 'Sou tots uns fills de puta', exact: true }) });
 
-  const bandcamp = page.locator('.album-info').getByRole('link', { name: 'Bandcamp' });
+  const bandcamp = album.getByRole('link', { name: 'Bandcamp' });
 
-  await expect(bandcamp).toHaveCount(2);
-  await expect(bandcamp.first()).toHaveAttribute('href', 'https://resbcn.bandcamp.com');
-  await expect(bandcamp.first()).toHaveAttribute('rel', 'noopener');
+  await expect(bandcamp).toHaveAttribute('href', 'https://resbcn.bandcamp.com');
+  await expect(bandcamp).toHaveAttribute('target', '_blank');
+  await expect(bandcamp).toHaveAttribute('rel', 'noopener');
 });

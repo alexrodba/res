@@ -29,7 +29,7 @@ for (const { name, path } of pages) {
 
 test('the lyrics page has no accessibility violations with a song open', async ({ page }) => {
   await page.goto('/lyrics/');
-  await page.locator('details').filter({ hasText: 'Perboc' }).locator('summary').click();
+  await page.locator('details').filter({ has: page.getByText('Perboc', { exact: true }) }).locator('summary').click();
 
   const results = await new AxeBuilder({ page }).withTags(rules).analyze();
 
@@ -38,7 +38,11 @@ test('the lyrics page has no accessibility violations with a song open', async (
 
 test('the concerts page has no accessibility violations with a setlist open', async ({ page }) => {
   await page.goto('/concerts/');
-  await page.locator('details').filter({ hasText: 'Bar Ceferino' }).locator('summary').click();
+  const concert = page.locator('details')
+    .filter({ has: page.getByText('11', { exact: true }) })
+    .filter({ has: page.getByText('Nov 2022', { exact: true }) })
+    .filter({ has: page.getByText('Bar Ceferino', { exact: true }) });
+  await concert.locator('summary').click();
 
   const results = await new AxeBuilder({ page }).withTags(rules).analyze();
 

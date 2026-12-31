@@ -8,14 +8,17 @@ test('the home page opens with the name of the band as its main heading', async 
   await expect(page).toHaveTitle('No som RES! — Punk Rock Barcelona');
 });
 
-test('a news card on the home page opens its post', async ({ page }) => {
+// Which posts are on the home page changes with every piece of news, and some
+// cards link to Spotify. So this follows the first card that opens a post here.
+test('a news card on the home page opens the post with the title of the card', async ({ page }) => {
   await page.goto('/');
-  const card = page.getByRole('article').filter({ hasText: 'No som RES! — la refundació' });
+  const card = page.getByRole('article').filter({ has: page.locator('a[href^="/posts/"]') }).first();
+  const title = await card.getByRole('heading').innerText();
 
-  await card.getByRole('link', { name: 'Llegir la història' }).click();
+  await card.getByRole('link').click();
 
-  await expect(page).toHaveURL('/posts/refundacio/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('No som RES! — la refundació');
+  await expect(page).toHaveURL(/\/posts\/[a-z0-9-]+\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
 });
 
 test('the home page links to all the news', async ({ page }) => {
