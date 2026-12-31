@@ -2,15 +2,13 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import { pages } from '../../data/pages';
 
 const posts = await getCollection('posts');
 posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const description =
-  'Notícies de No som RES!: anuncis, novetats i aniversaris de disc de la banda de punk rock en català de Barcelona.';
 ---
 
-<Layout title="Notícies" description={description}>
+<Layout title={pages.posts.title} description={pages.posts.description}>
   <div class="page-wrap">
     <h1 class="page-title">Notícies</h1>
 
@@ -18,7 +16,7 @@ const description =
       <p style="color: var(--dim-text); font-size: 13px; letter-spacing: 3px; text-transform: uppercase;">No hi ha notícies encara.</p>
     ) : (
       <div class="news-grid">
-        {posts.map((post) => <NewsCard post={post} />)}
+        {posts.map((post) => <NewsCard post={post} headingLevel="h2" />)}
       </div>
     )}
   </div>

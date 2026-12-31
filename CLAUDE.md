@@ -13,10 +13,10 @@ The live site https://www.nosomres.cat: the official website of No som RES!, a p
 ## Layout
 
 - `src/content/lyrics/` and `src/content/posts/`: one Markdown file per song and per news item. `src/content.config.ts` is their schema.
-- `src/data/`: albums, concerts and press, as typed lists.
+- `src/data/`: albums, concerts and press as typed lists, the band's links, and the title and description of each page.
 - `src/pages/`: the routes. `src/layouts/Layout.astro` is the shell of every page: metadata, share cards and structured data.
 - `src/components/`: the blocks the pages share.
-- `src/lib/`: helpers. `withBase` builds every internal link.
+- `src/lib/`: helpers. `withBase` builds every internal link, `concerts.ts` splits upcoming and past dates, and `structured-data.ts` builds the JSON-LD.
 - `src/styles/global.css`: all the styles.
 - `public/`: files published exactly as they are.
 - `tests/unit/` and `tests/e2e/`: tests of the source and of the built site.

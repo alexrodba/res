@@ -1,13 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PressList from '../components/PressList.astro';
+import { pages } from '../data/pages';
 import { press } from '../data/press';
-
-const description =
-  'Premsa sobre No som RES!: ressenyes, entrevistes i aparicions a TV3, El 9 Nou i Enderrock. Punk rock en català des de Barcelona.';
 ---
 
-<Layout title="Premsa" description={description}>
+<Layout title={pages.premsa.title} description={pages.premsa.description}>
   <div class="page-wrap">
     <h1 class="page-title">Premsa</h1>
     <div class="press-intro">

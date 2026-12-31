@@ -8,11 +8,11 @@ const description =
 
 <Layout title="404" ogTitle="Pàgina no trobada" description={description} noindex>
   <div class="page-wrap" style="min-height:60vh; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:20px;">
-    <div class="hero-stack" style="position:static; transform:none; width:auto; text-align:left;">
-      <span class="r" style="font-size:clamp(72px,14vw,140px);">4</span>
-      <span class="r" style="font-size:clamp(72px,14vw,140px);">0</span>
-      <span class="r" style="font-size:clamp(72px,14vw,140px);">4</span>
-    </div>
+    <h1 class="hero-stack hero-static" aria-label="Pàgina no trobada">
+      <span class="r">4</span>
+      <span class="r">0</span>
+      <span class="r">4</span>
+    </h1>
     <p class="prose-content" style="max-width:420px;">Aquesta pàgina no existeix. Potser la vas somiar, o potser no és res.</p>
     <a href={withBase('/')} class="btn btn-outline">Tornar a l'inici</a>
   </div>

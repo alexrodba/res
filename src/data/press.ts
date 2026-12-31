@@ -1,4 +1,4 @@
-export interface PressFeature {
+export type PressFeature = {
   /** Publication / outlet / show name. */
   outlet: string;
   /** Short pull-quote or headline (kept punchy — one line reads best). No quote marks; they're added in the layout. */
@@ -19,7 +19,7 @@ export interface PressFeature {
   image?: string;
   /** Optional full-page scan, opened when the clipping is clicked. Path under /public. */
   scan?: string;
-}
+};
 
 // Real coverage first. To add a text-only feature, omit `image`/`scan` — it renders as a compact row.
 // Items whose `url` is '#' (or non-http) render as an inert "Aviat" row instead of a dead link.

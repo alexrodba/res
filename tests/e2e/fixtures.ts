@@ -1,11 +1,22 @@
-import { test as base } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
 
-export { expect } from '@playwright/test';
+export { expect };
 
 export const test = base.extend({
-  // Tests never reach the internet: only the local preview server answers.
+  // The site depends on nothing but itself. A request to any other server is
+  // stopped before it leaves the machine, and fails the test that caused it.
   context: async ({ context, baseURL }, use) => {
-    await context.route((url) => url.origin !== baseURL, (route) => route.abort());
+    const requestsOutsideTheSite: string[] = [];
+    await context.route(
+      (url) => url.origin !== baseURL,
+      async (route) => {
+        requestsOutsideTheSite.push(route.request().url());
+        await route.abort();
+      },
+    );
+
     await use(context);
+
+    expect(requestsOutsideTheSite).toEqual([]);
   },
 });

@@ -30,6 +30,8 @@ export default defineConfig([
     ],
     rules: {
       '@stylistic/operator-linebreak': ['error', 'after', { overrides: { '?': 'before', ':': 'before', '|': 'before' } }],
+      // Lists such as the month names wrap to fit.
+      '@stylistic/list-style': 'off',
     },
   },
   {
@@ -37,18 +39,12 @@ export default defineConfig([
     plugins: { '@stylistic': stylistic },
     rules: {
       'no-warning-comments': 'error',
+      '@stylistic/quotes': ['error', 'single', { avoidEscape: true, allowTemplateLiterals: 'always' }],
       '@stylistic/semi': 'error',
       '@typescript-eslint/array-type': ['error', { default: 'array-simple' }],
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': 'error',
-    },
-  },
-  {
-    // The current source breaks these. They become errors once it is clean.
-    files: ['**/*.{mjs,ts,astro}'],
-    rules: {
-      '@stylistic/quotes': ['warn', 'single', { avoidEscape: true, allowTemplateLiterals: 'always' }],
-      '@typescript-eslint/consistent-type-definitions': ['warn', 'type'],
     },
   },
   {

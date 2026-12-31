@@ -1,17 +1,86 @@
+/* ─── FONTS ─── self-hosted so that no visitor request goes to a third party.
+   The licences are in public/fonts/, so that they are published too. */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/anton-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/anton-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/space-mono-latin-ext-400.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/space-mono-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-mono-latin-ext-700.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-mono-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ─── RESET ─── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
   --red: #e8001d;                    /* brand red — large text (≥24px) & fills only */
   --red-text: #ff3446;               /* small red text (<14px) on dark — AA 4.5:1 */
-  --red-ink: #900014;                /* red on LIGHT backgrounds — unused since the CSS album covers went */
   --bone: #f0ece2;
   --black: #0a0a09;
-  --grey: #1a1a18;
+  --white: #ffffff;
+  --surface: #0d0d0c;
   --mid: rgba(240,236,226,0.62);     /* body copy — AA (was 0.45 / 4.0:1) */
   --dim: rgba(240,236,226,0.18);     /* DECORATIVE only: hairlines, dividers */
   --dim-text: rgba(240,236,226,0.52);/* muted TEXT labels — AA 4.5:1 */
   --line: #1e1e1c;
   --footer-text: rgba(240,236,226,0.5); /* footer meta on near-black — AA */
+  --font-display: 'Anton', sans-serif;
+  --font-mono: 'Space Mono', monospace;
   --font-read: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; /* long-form reading */
 }
 html { scroll-behavior: smooth; }
@@ -20,6 +89,12 @@ html { scroll-behavior: smooth; }
 :focus-visible { outline: 3px solid var(--red-text); outline-offset: 3px; border-radius: 1px; }
 /* On red surfaces the red ring vanishes → switch to bone */
 #contact :focus-visible, .ticker :focus-visible, .btn-fill:focus-visible { outline-color: var(--bone); }
+/* Takes focus from the skip link and from taps, never from Tab */
+main:focus { outline: none; }
+
+/* ─── SKIP LINK ─── off-screen until focused; then above the nav (1000) and its toggle (1101) */
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--bone); color: var(--black); padding: 12px 20px; font-size: 13px; }
+.skip-link:focus { position: fixed; left: 0; top: 0; z-index: 1200; }
 
 /* ─── REDUCED MOTION ─── honour the user's OS preference */
 @media (prefers-reduced-motion: reduce) {
@@ -35,7 +110,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--black);
   color: var(--bone);
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   overflow-x: hidden;
 }
 img { display: block; width: 100%; }
@@ -57,7 +132,7 @@ a { text-decoration: none; color: inherit; }
 }
 .eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .btn {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 4px;
   text-transform: uppercase;
@@ -65,9 +140,9 @@ a { text-decoration: none; color: inherit; }
   display: inline-block;
   cursor: pointer;
   border: none;
-  transition: all 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
-.btn-fill { background: var(--red); color: #ffffff; }
+.btn-fill { background: var(--red); color: var(--white); }
 .btn-fill:hover { background: #ff001f; }
 .btn-outline { background: transparent; color: var(--bone); border: 1px solid var(--dim); }
 .btn-outline:hover { border-color: var(--bone); }
@@ -105,9 +180,9 @@ a { text-decoration: none; color: inherit; }
 /* Hamburger — hidden on desktop, shown at ≤600px */
 .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 9px; background: none; border: none; cursor: pointer; position: relative; z-index: 1101; }
 .nav-toggle span { display: block; width: 100%; height: 2px; background: var(--bone); transition: transform 0.3s ease, opacity 0.2s ease; }
-#nav.menu-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-#nav.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
-#nav.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ─── HERO ─── */
 #hero { position: relative; height: 100vh; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden; }
@@ -119,16 +194,18 @@ a { text-decoration: none; color: inherit; }
 .hero-stack::before { content: ''; position: absolute; inset: -8% -15%; z-index: -1; background: radial-gradient(ellipse at center, rgba(10,10,9,0.6) 0%, rgba(10,10,9,0.32) 50%, transparent 78%); }
 .hero-stack .r {
   display: block;
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(88px, 20vw, 180px);
   letter-spacing: -4px;
   line-height: 0.82;
   color: var(--bone);
   text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(232,0,29,0.2);
 }
-.hero-stack .r:nth-child(1) { color: var(--bone); }
-.hero-stack .r:nth-child(2) { color: var(--bone); }
 .hero-stack .r:nth-child(3) { color: var(--red); text-shadow: 5px 5px 0 var(--bone), 10px 10px 0 rgba(240,235,227,0.2); }
+/* 404 page: the wordmark in the flow, smaller. The doubled class beats
+   .hero-stack .r inside the media queries too. */
+.hero-stack.hero-static { position: static; transform: none; width: auto; text-align: left; }
+.hero-stack.hero-static .r { font-size: clamp(72px, 14vw, 140px); font-weight: 400; }
 .hero-hud { position: relative; z-index: 10; width: 100%; padding: 0 60px 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .hero-tag { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--red-text); display: block; margin-bottom: 10px; }
 .hero-desc { font-family: var(--font-read); font-size: 16px; line-height: 1.65; color: var(--mid); letter-spacing: 0; }
@@ -145,7 +222,7 @@ a { text-decoration: none; color: inherit; }
 /* ─── TICKER ─── */
 .ticker { background: var(--red); overflow: hidden; white-space: nowrap; padding: 11px 0; position: relative; z-index: 2; }
 .ticker-track { display: inline-flex; animation: ticker 24s linear infinite; }
-.ticker-item { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #ffffff; padding: 0 22px; }
+.ticker-item { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--white); padding: 0 22px; }
 .ticker-sep { color: rgba(255,255,255,0.55); padding: 0; }
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -158,7 +235,8 @@ a { text-decoration: none; color: inherit; }
 .news-item { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; padding: 60px 0; border-bottom: 1px solid var(--line); }
 .news-item:first-child { border-top: 1px solid var(--line); }
 .n-date { font-size: 11px; letter-spacing: 3px; color: var(--dim-text); margin-bottom: 18px; }
-.n-title { font-family: 'Anton', sans-serif; font-size: clamp(32px, 4.5vw, 56px); line-height: 0.9; letter-spacing: -1px; color: var(--bone); }
+/* Titles that are headings pin their weight: Anton ships a single one. */
+.n-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 4.5vw, 56px); line-height: 0.9; letter-spacing: -1px; color: var(--bone); }
 .n-title em { font-style: normal; color: var(--red); }
 .n-body { font-family: var(--font-read); font-size: 16px; line-height: 1.7; color: var(--mid); margin-bottom: 28px; }
 .n-link { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--bone); border-bottom: 1px solid var(--red); padding-bottom: 3px; transition: color 0.2s; }
@@ -170,25 +248,22 @@ a { text-decoration: none; color: inherit; }
 .photo-break-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(10,10,9,0.65) 0%, rgba(10,10,9,0.1) 40%, rgba(10,10,9,0.65) 100%); }
 .photo-break-text { position: relative; z-index: 2; text-align: center; }
 .photo-break-text::before { content: ''; position: absolute; inset: -40px -70px; z-index: -1; background: radial-gradient(ellipse at center, rgba(10,10,9,0.72) 0%, rgba(10,10,9,0.32) 55%, transparent 80%); }
-.photo-quote { font-family: 'Anton', sans-serif; font-size: clamp(28px, 5vw, 56px); letter-spacing: 2px; color: var(--bone); line-height: 1.1; text-transform: uppercase; }
+.photo-quote { font-family: var(--font-display); font-size: clamp(28px, 5vw, 56px); letter-spacing: 2px; color: var(--bone); line-height: 1.1; text-transform: uppercase; }
 .photo-quote em { font-style: normal; color: var(--red); display: block; }
 
 /* ─── CONCERTS ─── */
-#concerts { background: #0d0d0c; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#concerts { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .concert-table { width: 100%; }
 .concert-row { display: grid; grid-template-columns: 90px 1fr auto auto; align-items: center; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); transition: padding-left 0.25s; }
 .concert-row:first-child { border-top: 1px solid var(--line); }
 .concert-row:hover { padding-left: 14px; }
-.c-day { font-family: 'Anton', sans-serif; font-size: 42px; color: var(--bone); line-height: 1; }
+.c-day { font-family: var(--font-display); font-size: 42px; color: var(--bone); line-height: 1; }
 .c-mon { font-size: 11px; letter-spacing: 3px; color: var(--red-text); text-transform: uppercase; }
-.c-venue { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.5px; color: var(--bone); }
+.c-venue { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.5px; color: var(--bone); }
 .c-loc { font-size: 11px; letter-spacing: 3px; color: var(--dim-text); text-transform: uppercase; margin-top: 3px; }
 .c-badge { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim-text); border: 1px solid var(--line); padding: 6px 14px; white-space: nowrap; }
-.c-ticket { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red-text); border: 1px solid var(--red); padding: 10px 20px; white-space: nowrap; transition: all 0.2s; }
-.c-ticket:hover { background: var(--red); color: #ffffff; }
-.c-sold { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim-text); border: 1px solid var(--line); padding: 10px 20px; white-space: nowrap; }
-/* Trailing links on a past concert row — setlist + related media. */
-.c-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.c-ticket { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red-text); border: 1px solid var(--red); padding: 10px 20px; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.c-ticket:hover { background: var(--red); color: var(--white); }
 .c-link { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red-text); border-bottom: 1px solid var(--red); padding-bottom: 2px; white-space: nowrap; transition: color 0.2s, border-color 0.2s; }
 .c-link:hover { color: var(--bone); border-color: var(--bone); }
 
@@ -210,7 +285,7 @@ a { text-decoration: none; color: inherit; }
 .past-body { padding: 4px 0 32px; }
 .past-setlist { list-style: none; counter-reset: song; display: grid; gap: 10px; max-width: 520px; }
 .past-song { counter-increment: song; display: flex; gap: 14px; font-family: var(--font-read); font-size: 15px; line-height: 1.5; color: var(--mid); }
-.past-song::before { content: counter(song, decimal-leading-zero); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--red-text); padding-top: 3px; }
+.past-song::before { content: counter(song, decimal-leading-zero); font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--red-text); padding-top: 3px; }
 .past-song a { border-bottom: 1px solid var(--line); transition: color 0.2s, border-color 0.2s; }
 .past-song a:hover { color: var(--bone); border-color: var(--red); }
 .past-nosetlist { font-family: var(--font-read); font-size: 15px; line-height: 1.7; color: var(--dim-text); }
@@ -218,7 +293,7 @@ a { text-decoration: none; color: inherit; }
 
 /* Empty state — no gigs booked. Reuses the concert-table's top/bottom hairlines. */
 .concert-empty { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 64px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.concert-empty-title { font-family: 'Anton', sans-serif; font-size: clamp(28px, 4vw, 44px); line-height: 0.95; letter-spacing: -0.5px; color: var(--bone); }
+.concert-empty-title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); line-height: 0.95; letter-spacing: -0.5px; color: var(--bone); }
 .concert-empty-title em { font-style: normal; color: var(--red); }
 .concert-empty-text { font-family: var(--font-read); font-size: 16px; line-height: 1.7; color: var(--mid); max-width: 460px; }
 .concert-empty-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
@@ -233,22 +308,24 @@ a { text-decoration: none; color: inherit; }
 .album-card:hover .album-art { transform: scale(1.04); }
 .album-hover { position: absolute; inset: 0; background: rgba(10,10,9,0); transition: background 0.35s; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
 .album-card:hover .album-hover { background: rgba(10,10,9,0.8); }
-.album-meta { opacity: 0; transform: translateY(10px); transition: all 0.3s; }
+.album-cover:has(:focus-visible) .album-hover { background: rgba(10,10,9,0.8); }
+.album-meta { opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; }
 .album-card:hover .album-meta { opacity: 1; transform: translateY(0); }
+.album-cover:has(:focus-visible) .album-meta { opacity: 1; transform: translateY(0); }
 .a-yr { font-size: 11px; letter-spacing: 3px; color: var(--red-text); margin-bottom: 5px; }
-.a-ttl { font-family: 'Anton', sans-serif; font-size: 20px; color: var(--bone); margin-bottom: 14px; }
+.a-ttl { font-family: var(--font-display); font-size: 20px; color: var(--bone); margin-bottom: 14px; }
 .a-lnks { display: flex; gap: 12px; }
 .a-lnk { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--bone); border-bottom: 1px solid rgba(240,236,226,0.3); padding-bottom: 2px; }
 .a-lnk:hover { border-color: var(--bone); }
 .album-info .a-yr { display: block; font-size: 11px; letter-spacing: 3px; color: var(--dim-text); margin-bottom: 5px; }
-.album-info .a-ttl { display: block; font-family: 'Anton', sans-serif; font-size: 20px; color: var(--bone); margin-bottom: 14px; }
+.album-info .a-ttl { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--bone); margin-bottom: 14px; }
 .album-info .a-lnks { display: flex; gap: 12px; }
 .album-info .a-lnk { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim-text); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .album-info .a-lnk:hover { color: var(--bone); border-color: var(--bone); }
 
 /* ─── LYRICS ─── */
 .lyrics-album-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.lyrics-album-title { font-family: 'Anton', sans-serif; font-size: 28px; letter-spacing: 0.5px; color: var(--bone); }
+.lyrics-album-title { font-family: var(--font-display); font-weight: 400; font-size: 28px; letter-spacing: 0.5px; color: var(--bone); }
 .lyrics-album-year { font-size: 11px; letter-spacing: 3px; color: var(--dim-text); }
 .lyrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-bottom: 80px; }
 .lyric-row { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; transition: background 0.2s; }
@@ -258,7 +335,7 @@ a { text-decoration: none; color: inherit; }
 .lyric-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; gap: 16px; cursor: pointer; list-style: none; }
 .lyric-header::-webkit-details-marker { display: none; }
 .lyric-num { font-size: 11px; color: var(--red-text); letter-spacing: 2px; flex-shrink: 0; }
-.lyric-title { font-family: 'Anton', sans-serif; font-size: 16px; color: var(--bone); letter-spacing: 0.5px; flex: 1; }
+.lyric-title { font-family: var(--font-display); font-size: 16px; color: var(--bone); letter-spacing: 0.5px; flex: 1; }
 .lyric-plus { font-size: 18px; color: var(--dim-text); flex-shrink: 0; transition: transform 0.2s; }
 .lyric-row[open] .lyric-plus { transform: rotate(45deg); color: var(--red); }
 .lyric-body { padding: 20px 24px 24px; font-family: var(--font-read); font-size: 15px; line-height: 1.85; color: var(--mid); white-space: pre-line; border-top: 1px solid var(--line); }
@@ -284,34 +361,34 @@ a { text-decoration: none; color: inherit; }
 .video-play-icon { width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid var(--red); margin-left: 4px; transition: border-left-color 0.2s; }
 .video-item:hover .video-play-icon { border-left-color: var(--bone); }
 .video-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); }
-.video-title { font-family: 'Anton', sans-serif; font-size: 16px; color: var(--bone); letter-spacing: 0.5px; margin-bottom: 3px; }
+.video-title { font-family: var(--font-display); font-size: 16px; color: var(--bone); letter-spacing: 0.5px; margin-bottom: 3px; }
 .video-sub { font-size: 11px; letter-spacing: 3px; color: var(--dim-text); text-transform: uppercase; }
 
 /* ─── PREMSA ─── */
-#premsa { background: #0d0d0c; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#premsa { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .press-intro { margin-bottom: 48px; max-width: 620px; }
-.press-heading { font-family: 'Anton', sans-serif; font-size: clamp(32px, 5vw, 60px); line-height: 0.9; letter-spacing: -1px; color: var(--bone); margin-bottom: 20px; }
+.press-heading { font-family: var(--font-display); font-size: clamp(32px, 5vw, 60px); line-height: 0.9; letter-spacing: -1px; color: var(--bone); margin-bottom: 20px; }
 .press-heading em { font-style: normal; color: var(--red); }
 .press-lead { font-family: var(--font-read); font-size: 16px; line-height: 1.7; color: var(--mid); }
 .press-list { border-top: 1px solid var(--line); }
 .press-item { display: grid; grid-template-columns: minmax(140px, 220px) 1fr auto auto; align-items: center; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); transition: padding-left 0.25s, background 0.2s; }
 .press-item.is-link { cursor: pointer; }
 .press-item.is-link:hover { padding-left: 14px; background: rgba(255,255,255,0.02); }
-.press-outlet { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.5px; color: var(--bone); }
+.press-outlet { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.5px; color: var(--bone); }
 .press-quote { font-family: var(--font-read); font-size: 16px; line-height: 1.5; color: var(--mid); }
 .press-meta { display: flex; flex-direction: column; gap: 6px; text-align: right; white-space: nowrap; }
 .press-kind { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--red-text); }
 .press-date { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim-text); }
-.press-cta { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim-text); border: 1px solid var(--line); padding: 10px 18px; white-space: nowrap; transition: all 0.2s; }
+.press-cta { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim-text); border: 1px solid var(--line); padding: 10px 18px; white-space: nowrap; transition: background 0.2s, color 0.2s; }
 .press-item.is-link .press-cta { color: var(--red-text); border-color: var(--red); }
-.press-item.is-link:hover .press-cta { background: var(--red); color: #ffffff; border-color: var(--red); }
+.press-item.is-link:hover .press-cta { background: var(--red); color: var(--white); border-color: var(--red); }
 
 /* Highlighted hero item — the standout placement at the top of Premsa */
 .press-featured { position: relative; padding: 40px 44px; margin-bottom: 12px; border: 1px solid rgba(232,0,29,0.38); background: linear-gradient(180deg, rgba(232,0,29,0.07), rgba(232,0,29,0.015)); overflow: hidden; }
 .press-featured::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); }
-.press-featured-badge { display: inline-block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #ffffff; background: var(--red); padding: 5px 12px; margin-bottom: 22px; }
+.press-featured-badge { display: inline-block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--white); background: var(--red); padding: 5px 12px; margin-bottom: 22px; }
 .press-featured .press-feature-outlet { margin-bottom: 2px; }
-.press-featured-quote { font-family: 'Anton', sans-serif; font-size: clamp(26px, 3.8vw, 46px); line-height: 1.02; letter-spacing: -0.5px; color: var(--bone); margin: 12px 0 28px; max-width: 22ch; }
+.press-featured-quote { font-family: var(--font-display); font-size: clamp(26px, 3.8vw, 46px); line-height: 1.02; letter-spacing: -0.5px; color: var(--bone); margin: 12px 0 28px; max-width: 22ch; }
 .press-featured-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .press-featured-soon { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim-text); border: 1px solid var(--line); padding: 12px 20px; }
 .press-featured.has-logo { display: grid; grid-template-columns: 1fr 260px; gap: 44px; align-items: center; }
@@ -329,10 +406,10 @@ a { text-decoration: none; color: inherit; }
 .press-clip:hover .press-clip-zoom { opacity: 1; }
 .press-feature-body { padding-top: 2px; }
 .press-feature-outlet { display: block; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red-text); }
-.press-quote-lg { font-family: 'Anton', sans-serif; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.04; letter-spacing: -0.5px; color: var(--bone); margin: 14px 0 22px; }
+.press-quote-lg { font-family: var(--font-display); font-size: clamp(22px, 2.8vw, 34px); line-height: 1.04; letter-spacing: -0.5px; color: var(--bone); margin: 14px 0 22px; }
 .press-feature-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 26px; }
 .press-feature-links .press-cta.is-link { color: var(--red-text); border-color: var(--red); }
-.press-feature-links .press-cta.is-link:hover { background: var(--red); color: #ffffff; border-color: var(--red); }
+.press-feature-links .press-cta.is-link:hover { background: var(--red); color: var(--white); border-color: var(--red); }
 .press-scan-link { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim-text); border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: color 0.2s, border-color 0.2s; }
 .press-scan-link:hover { color: var(--bone); border-color: var(--bone); }
 
@@ -342,11 +419,11 @@ a { text-decoration: none; color: inherit; }
 .about-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(10,10,9,0.96) 0%, rgba(10,10,9,0.75) 55%, rgba(10,10,9,0.1) 100%); }
 .about-scanlines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px); pointer-events: none; }
 .about-inner { position: relative; z-index: 2; padding: 110px 60px; max-width: 700px; }
-.about-big { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(48px, 7.5vw, 80px); line-height: 0.88; letter-spacing: -2px; color: var(--bone); margin-bottom: 40px; }
+.about-big { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7.5vw, 80px); line-height: 0.88; letter-spacing: -2px; color: var(--bone); margin-bottom: 40px; }
 .about-big em { font-style: normal; color: var(--red); display: block; }
 .about-text { font-family: var(--font-read); font-size: 16px; line-height: 1.8; color: var(--mid); margin-bottom: 16px; max-width: 560px; }
 .about-members { display: flex; gap: 40px; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
-.member-name { font-family: 'Anton', sans-serif; font-size: 18px; color: var(--bone); margin-bottom: 4px; letter-spacing: 0.5px; }
+.member-name { font-family: var(--font-display); font-size: 18px; color: var(--bone); margin-bottom: 4px; letter-spacing: 0.5px; }
 .member-role { font-size: 11px; letter-spacing: 3px; color: var(--red-text); text-transform: uppercase; }
 
 /* ─── CONTACT ─── */
@@ -355,9 +432,9 @@ a { text-decoration: none; color: inherit; }
    it clears the 3:1 large-text threshold. */
 #contact { background: var(--red); padding: 100px 60px; text-align: center; }
 .contact-inner { max-width: 600px; margin: 0 auto; }
-.contact-title { font-family: 'Anton', sans-serif; font-size: clamp(40px, 7vw, 72px); color: var(--bone); line-height: 0.9; letter-spacing: -1px; margin-bottom: 24px; }
-.contact-sub { font-family: var(--font-read); font-size: 16px; line-height: 1.7; color: #ffffff; margin-bottom: 36px; }
-.contact-email { font-family: 'Anton', sans-serif; font-size: clamp(18px, 3vw, 28px); color: #ffffff; letter-spacing: 2px; border-bottom: 2px solid rgba(240,236,226,0.4); padding-bottom: 4px; transition: border-color 0.2s; }
+.contact-title { font-family: var(--font-display); font-size: clamp(40px, 7vw, 72px); color: var(--bone); line-height: 0.9; letter-spacing: -1px; margin-bottom: 24px; }
+.contact-sub { font-family: var(--font-read); font-size: 16px; line-height: 1.7; color: var(--white); margin-bottom: 36px; }
+.contact-email { font-family: var(--font-display); font-size: clamp(18px, 3vw, 28px); color: var(--white); letter-spacing: 2px; border-bottom: 2px solid rgba(240,236,226,0.4); padding-bottom: 4px; transition: border-color 0.2s; }
 .contact-email:hover { border-color: var(--bone); }
 
 /* ─── FOOTER ─── */
@@ -376,7 +453,7 @@ footer { background: #050504; border-top: 1px solid #0f0f0e; }
 
 /* ─── SUB-PAGES ─── */
 .page-wrap { padding: 120px 60px 80px; max-width: 1280px; margin: 0 auto; }
-.page-title { font-family: 'Anton', sans-serif; font-size: clamp(48px, 8vw, 80px); line-height: 0.88; letter-spacing: -2px; color: var(--bone); margin-bottom: 60px; }
+.page-title { font-family: var(--font-display); font-size: clamp(48px, 8vw, 80px); line-height: 0.88; letter-spacing: -2px; color: var(--bone); margin-bottom: 60px; }
 .breadcrumb { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--dim-text); margin-bottom: 32px; }
 .breadcrumb a:hover { color: var(--red-text); }
 .breadcrumb .sep { margin: 0 8px; }
@@ -441,7 +518,7 @@ footer { background: #050504; border-top: 1px solid #0f0f0e; }
     background: rgba(10,10,9,0.98); backdrop-filter: blur(12px);
     padding: 8px 24px 24px; border-bottom: 1px solid var(--line);
   }
-  #nav.menu-open .nav-links { display: flex; }
+  .nav-toggle[aria-expanded='true'] + .nav-links { display: flex; }
   .nav-links li { width: 100%; border-bottom: 1px solid var(--line); }
   .nav-links li:last-child { border-bottom: none; }
   .nav-links a { display: block; padding: 18px 2px; font-size: 13px; letter-spacing: 3px; color: var(--bone); }

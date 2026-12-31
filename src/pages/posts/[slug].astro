@@ -1,7 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { pages } from '../../data/pages';
 import { withBase } from '../../lib/base';
+import { isoDay } from '../../lib/dates';
+import { bandReference, breadcrumbNode, webPageId } from '../../lib/structured-data';
+import { absoluteUrl } from '../../lib/urls';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -19,31 +23,23 @@ const { Content } = await render(post);
 const description =
   post.data.excerpt ?? `${post.data.title} — notícies de No som RES!, punk rock en català des de Barcelona.`;
 
-const BAND = { '@type': 'MusicGroup', name: 'No som RES!', url: new URL('/', Astro.site).href };
-const postUrl = new URL(withBase(`/posts/${post.id}`), Astro.site).href;
-
 const schema = [
   {
-    '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: post.data.title,
     description,
     datePublished: post.data.date.toISOString(),
     inLanguage: 'ca',
-    author: BAND,
-    publisher: BAND,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
-    image: new URL(withBase('/og/default.jpg'), Astro.site).href,
+    author: bandReference,
+    publisher: bandReference,
+    mainEntityOfPage: { '@id': webPageId(absoluteUrl(`/posts/${post.id}`)) },
+    image: absoluteUrl('/og/default.jpg'),
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inici', item: new URL('/', Astro.site).href },
-      { '@type': 'ListItem', position: 2, name: 'Notícies', item: new URL(withBase('/posts'), Astro.site).href },
-      { '@type': 'ListItem', position: 3, name: post.data.title },
-    ],
-  },
+  breadcrumbNode([
+    { name: 'Inici', path: '/' },
+    { name: pages.posts.title, path: pages.posts.path },
+    { name: post.data.title },
+  ]),
 ];
 ---
 
@@ -55,14 +51,14 @@ const schema = [
   schema={schema}
 >
   <div class="page-wrap">
-    <p class="breadcrumb">
+    <nav class="breadcrumb" aria-label="Fil d'Ariadna">
       <a href={withBase('/posts')}>Notícies</a>
-    </p>
+    </nav>
 
     <h1 class="page-title">{post.data.title}</h1>
 
     <p class="post-date">
-      <time datetime={post.data.date.toISOString().slice(0, 10)}>
+      <time datetime={isoDay(post.data.date)}>
         {post.data.date.toLocaleDateString('ca-ES', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
       </time>
     </p>

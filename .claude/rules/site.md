@@ -25,7 +25,9 @@ paths:
 
 ## Search engines and assistants
 
-- Every page has its own title and description, set through the props of `Layout.astro`.
+- Every page has its own title and description, set through the props of `Layout.astro`. Those of the fixed pages live in `src/data/pages.ts`.
+- Every page that search engines may index has one JSON-LD `@graph`, built in `src/lib/structured-data.ts`. Pass extra nodes to `Layout.astro` instead of adding a second script.
+- `llms.txt` is built from the published texts. Never write claims by hand in it.
 - `/404` is `noindex` and has no canonical link, because it is not served at its own address.
 - Structured data only states what the site already publishes.
 
@@ -33,4 +35,5 @@ paths:
 
 - Plain CSS in `src/styles/global.css`. No framework. Colours come from the variables in `:root`.
 - The two breakpoints are 900px and 600px. Do not add others.
+- Fonts are self-hosted in `src/assets/fonts/`, with their licences in `public/fonts/`. Do not add any third-party script, font, embed or image host.
 - New movement respects `prefers-reduced-motion`.

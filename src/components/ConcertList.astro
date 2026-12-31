@@ -1,36 +1,29 @@
 ---
 import type { Concert } from '../data/concerts';
+import { concertDate } from '../lib/dates';
 
-interface Props {
+type Props = {
   concerts: Concert[];
-}
+};
 
 const { concerts } = Astro.props;
-
-const MONTHS = ['Gen', 'Feb', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Des'];
-// Concert dates are authored as YYYY-MM-DD (UTC midnight) — read in UTC so the
-// displayed day/month matches what was written, regardless of build timezone.
-function parts(dateStr: string) {
-  const d = new Date(dateStr);
-  return { day: d.getUTCDate(), mon: MONTHS[d.getUTCMonth()], year: d.getUTCFullYear() };
-}
 ---
 
 <div class="concert-table">
-  {concerts.map((c) => {
-    const { day, mon, year } = parts(c.date);
+  {concerts.map((concert) => {
+    const { day, month, year } = concertDate(concert.date);
     return (
       <div class="concert-row">
         <div>
           <div class="c-day">{day}</div>
-          <div class="c-mon">{mon} {year}</div>
+          <div class="c-mon">{month} {year}</div>
         </div>
         <div>
-          <div class="c-venue">{c.venue ?? c.city}</div>
-          {c.venue && c.city && <div class="c-loc">{c.city}</div>}
+          <div class="c-venue">{concert.venue ?? concert.city}</div>
+          {concert.venue && concert.city && <div class="c-loc">{concert.city}</div>}
         </div>
         <span class="c-badge">Concert</span>
-        {c.ticketsUrl && <a class="c-ticket" href={c.ticketsUrl} target="_blank" rel="noopener">Entrades</a>}
+        {concert.ticketsUrl && <a class="c-ticket" href={concert.ticketsUrl} target="_blank" rel="noopener">Entrades</a>}
       </div>
     );
   })}

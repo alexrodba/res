@@ -1,38 +1,32 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/base';
+import { monthAndYear } from '../lib/dates';
 
-interface Props {
+type Props = {
   post: CollectionEntry<'posts'>;
-}
+  /** The title's level, one below the heading of the list it is in. */
+  headingLevel: 'h2' | 'h3';
+};
 
-const { post } = Astro.props;
+const { post, headingLevel } = Astro.props;
 
-const MONTHS = [
-  'Gener', 'Febrer', 'Març', 'Abril', 'Maig', 'Juny',
-  'Juliol', 'Agost', 'Setembre', 'Octubre', 'Novembre', 'Desembre',
-];
-// Dates are authored as YYYY-MM-DD (UTC midnight) — read them in UTC so the
-// displayed month/year matches what was written, regardless of build timezone.
-const d = post.data.date;
-const dateLabel = `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-
-const external = !!post.data.linkUrl;
-const href = external ? post.data.linkUrl! : withBase(`/posts/${post.id}`);
-const label = post.data.linkLabel ?? 'Llegir la història';
+const { title, date, excerpt, linkUrl, linkLabel } = post.data;
+const href = linkUrl ?? withBase(`/posts/${post.id}`);
+const Heading = headingLevel;
 ---
 
-<div class="news-item">
+<article class="news-item">
   <div>
-    <div class="n-date">{dateLabel}</div>
-    <div class="n-title">{post.data.title}</div>
+    <div class="n-date">{monthAndYear(date)}</div>
+    <Heading class="n-title">{title}</Heading>
   </div>
   <div>
-    {post.data.excerpt && <p class="n-body">{post.data.excerpt}</p>}
+    {excerpt && <p class="n-body">{excerpt}</p>}
     <a
       href={href}
       class="n-link"
-      {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-    >{label}</a>
+      {...(linkUrl ? { target: '_blank', rel: 'noopener' } : {})}
+    >{linkLabel ?? 'Llegir la història'}</a>
   </div>
-</div>
+</article>

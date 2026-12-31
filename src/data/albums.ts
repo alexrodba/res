@@ -1,4 +1,4 @@
-export interface Album {
+export type Album = {
   name: string;
   year: number;
   spotifyId: string;
@@ -7,7 +7,7 @@ export interface Album {
   /** Landscape 1200x630 share card built from the sleeve, under /public. */
   ogImage: string;
   songs: string[];
-}
+};
 
 export const albums: Album[] = [
   {

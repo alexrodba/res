@@ -10,11 +10,12 @@ const links = [
   { href: '/about', label: 'Qui som' },
 ];
 
-// Highlight the section the current page belongs to (incl. its detail pages).
-const path = Astro.url.pathname.replace(/\/$/, '');
-const isActive = (href: string) => {
-  const full = withBase(href).replace(/\/$/, '');
-  return path === full || path.startsWith(full + '/');
+// 'page' on the section's own page, 'true' on its detail pages.
+const { pathname } = Astro.url;
+const currentState = (href: string) => {
+  const section = withBase(href);
+  if (pathname === section) return 'page';
+  return pathname.startsWith(section) ? 'true' : undefined;
 };
 ---
 
@@ -27,13 +28,13 @@ const isActive = (href: string) => {
       height="112"
     />
   </a>
-  <button class="nav-toggle" aria-label="Obrir menú" aria-expanded="false" aria-controls="nav-menu">
+  <button type="button" class="nav-toggle" aria-label="Obrir menú" aria-expanded="false" aria-controls="nav-menu">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="nav-menu">
     {links.map((link) => (
       <li>
-        <a href={withBase(link.href)} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+        <a href={withBase(link.href)} aria-current={currentState(link.href)}>{link.label}</a>
       </li>
     ))}
   </ul>
@@ -41,24 +42,33 @@ const isActive = (href: string) => {
 
 <script>
   const nav = document.getElementById('nav');
-  const toggle = nav?.querySelector('.nav-toggle');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.nav-toggle');
   const menu = document.getElementById('nav-menu');
 
   window.addEventListener('scroll', () => {
     nav?.classList.toggle('scrolled', window.scrollY > 60);
   });
 
+  const isOpen = () => toggle?.getAttribute('aria-expanded') === 'true';
+
   function setMenu(open: boolean) {
-    nav?.classList.toggle('menu-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Tancar menú' : 'Obrir menú');
   }
 
-  toggle?.addEventListener('click', () => {
-    setMenu(!nav?.classList.contains('menu-open'));
+  toggle?.addEventListener('click', () => setMenu(!isOpen()));
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setMenu(false);
+    toggle?.focus();
   });
 
-  // Close when a link is tapped or on Escape
-  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  // The open menu covers the page, so it closes when the keyboard moves past it.
+  // A tap on the page moves the focus to <main>, which is not a tab stop.
+  nav?.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget;
+    if (next instanceof HTMLElement && next.tabIndex >= 0 && !nav.contains(next)) setMenu(false);
+  });
 </script>

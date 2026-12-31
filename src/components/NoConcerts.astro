@@ -1,0 +1,13 @@
+---
+// What the home page and /concerts show when nothing is booked, so both stay in sync.
+import { band } from '../data/band';
+---
+
+<div class="concert-empty">
+  <div class="concert-empty-title">Ara mateix,<br><em>cap concert</em> a la vista.</div>
+  <p class="concert-empty-text">Estem tancats a les nostres respectives cases gestionant vides complicades. Les properes dates apareixeran aquí algun dia. Segueix-nos per no perdre-te'n cap.</p>
+  <div class="concert-empty-cta">
+    <a href={band.instagram} target="_blank" rel="noopener" class="btn btn-fill">Segueix-nos a Instagram</a>
+    <a href="https://open.spotify.com/artist/5TGsKoYoodgc42udARkKA4?si=xCq32A21QwKl8XnxhPct8w" target="_blank" rel="noopener" class="btn btn-outline">Escolta'ns a Spotify</a>
+  </div>
+</div>
