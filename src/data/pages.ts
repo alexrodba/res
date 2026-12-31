@@ -4,8 +4,8 @@ export type PageInfo = {
   description: string;
 };
 
-// Titles and descriptions of the fixed pages. Each page shows its own, and
-// llms.txt lists them all, so both always say the same.
+// Titles and descriptions of the fixed pages, shared with llms.txt so that both
+// always say the same. The home page keeps the default title of Layout.astro.
 export const pages = {
   home: {
     path: '/',

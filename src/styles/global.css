@@ -1,5 +1,5 @@
 /* ─── FONTS ─── self-hosted so that no visitor request goes to a third party.
-   The licences are next to the files. */
+   The licences are in public/fonts/, so that they are published too. */
 @font-face {
   font-family: 'Anton';
   font-style: normal;
@@ -89,7 +89,7 @@ html { scroll-behavior: smooth; }
 :focus-visible { outline: 3px solid var(--red-text); outline-offset: 3px; border-radius: 1px; }
 /* On red surfaces the red ring vanishes → switch to bone */
 #contact :focus-visible, .ticker :focus-visible, .btn-fill:focus-visible { outline-color: var(--bone); }
-/* Receives focus from the skip link only */
+/* Takes focus from the skip link and from taps, never from Tab */
 main:focus { outline: none; }
 
 /* ─── SKIP LINK ─── off-screen until focused; then above the nav (1000) and its toggle (1101) */
@@ -307,9 +307,11 @@ a { text-decoration: none; color: inherit; }
 .album-art img { width: 100%; height: 100%; object-fit: cover; }
 .album-card:hover .album-art { transform: scale(1.04); }
 .album-hover { position: absolute; inset: 0; background: rgba(10,10,9,0); transition: background 0.35s; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
-.album-card:hover .album-hover, .album-cover:has(:focus-visible) .album-hover { background: rgba(10,10,9,0.8); }
+.album-card:hover .album-hover { background: rgba(10,10,9,0.8); }
+.album-cover:has(:focus-visible) .album-hover { background: rgba(10,10,9,0.8); }
 .album-meta { opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; }
-.album-card:hover .album-meta, .album-cover:has(:focus-visible) .album-meta { opacity: 1; transform: translateY(0); }
+.album-card:hover .album-meta { opacity: 1; transform: translateY(0); }
+.album-cover:has(:focus-visible) .album-meta { opacity: 1; transform: translateY(0); }
 .a-yr { font-size: 11px; letter-spacing: 3px; color: var(--red-text); margin-bottom: 5px; }
 .a-ttl { font-family: var(--font-display); font-size: 20px; color: var(--bone); margin-bottom: 14px; }
 .a-lnks { display: flex; gap: 12px; }

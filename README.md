@@ -33,4 +33,4 @@ Working with Claude Code also needs [jq](https://jqlang.org/), which a hook uses
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code. The fonts in `src/assets/fonts/` are under the SIL Open Font License, with their licences in `public/fonts/`.

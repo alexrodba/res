@@ -35,5 +35,5 @@ paths:
 
 - Plain CSS in `src/styles/global.css`. No framework. Colours come from the variables in `:root`.
 - The two breakpoints are 900px and 600px. Do not add others.
-- Fonts are self-hosted in `src/assets/fonts/`. Do not add any third-party script, font, embed or image host.
+- Fonts are self-hosted in `src/assets/fonts/`, with their licences in `public/fonts/`. Do not add any third-party script, font, embed or image host.
 - New movement respects `prefers-reduced-motion`.

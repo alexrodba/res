@@ -66,7 +66,9 @@ const currentState = (href: string) => {
   });
 
   // The open menu covers the page, so it closes when the keyboard moves past it.
+  // A tap on the page moves the focus to <main>, which is not a tab stop.
   nav?.addEventListener('focusout', (e) => {
-    if (e.relatedTarget instanceof Node && !nav.contains(e.relatedTarget)) setMenu(false);
+    const next = e.relatedTarget;
+    if (next instanceof HTMLElement && next.tabIndex >= 0 && !nav.contains(next)) setMenu(false);
   });
 </script>
