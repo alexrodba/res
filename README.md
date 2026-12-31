@@ -1,14 +1,34 @@
 # No som RES!
 
-Official website for **No som RES!** — punk rock in Catalan from Barcelona.
+The official website of **No som RES!**, a punk rock band from Barcelona that sings in Catalan: news, concerts, records, lyrics and press.
 
-Built with [Astro](https://astro.build/) and hand-written CSS, deployed to GitHub Pages.
+Live at [www.nosomres.cat](https://www.nosomres.cat).
+
+A static site built with [Astro](https://astro.build/) and hand-written CSS. The lyrics and the news are Markdown files in `src/content/`; albums, concerts and press are lists in `src/data/`. Every push to `main` publishes it on GitHub Pages.
 
 ## Development
 
+Install [mise](https://mise.jdx.dev/) and run these once per clone, except the last one:
+
 ```bash
-npm install
-npm run dev      # local dev server at http://localhost:4321
-npm run build    # production build to dist/
-npm run preview  # preview the production build
+mise trust      # allow this repository's mise.toml
+mise install    # Node and lefthook, at the pinned versions
+mise run setup  # dependencies, test browser, Git hooks
+mise run dev    # local site on http://localhost:4321
 ```
+
+Other tasks (`mise tasks` lists them all):
+
+| Task | What it does |
+|---|---|
+| `mise run lint` | Checks the code. `lint:fix` also fixes it. |
+| `mise run typecheck` | Checks the types. |
+| `mise run test` | Runs the unit tests. |
+| `mise run e2e` | Builds the site and tests it in a browser. |
+| `mise run build` | Builds the site into `dist/`. |
+| `mise run preview` | Serves the built site. |
+| `mise run ci` | Runs everything a pull request is checked against. |
+
+## Licence
+
+[MIT](LICENSE)
