@@ -5,9 +5,18 @@ node_modules/
 dist/
 .astro/
 
+# test output
+test-results/
+playwright-report/
+
 # local tooling / editor
 .claude/*
 !.claude/launch.json
+!.claude/settings.json
+!.claude/hooks/
+!.claude/rules/
+mise.local.toml
+lefthook-local.yml
 .vscode/
 .DS_Store
 
