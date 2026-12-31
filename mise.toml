@@ -1,0 +1,59 @@
+[settings]
+# Node comes from .nvmrc, the file every GitHub workflow also reads.
+idiomatic_version_file_enable_tools = ["node"]
+
+[tools]
+lefthook = "2.3.3"
+
+[tasks.setup]
+description = "Fresh clone to ready: dependencies, test browser, Git hooks"
+run = """
+set -e
+npm ci
+npx playwright install chromium
+lefthook install || echo "WARNING: lefthook did not install the Git hooks. Read the message above."
+"""
+
+[tasks.dev]
+description = "Site on http://localhost:4321, reloading on change"
+raw = true
+run = "npm run dev"
+
+# CI runs these package.json scripts directly; the tasks are the development entry point.
+[tasks.lint]
+description = "Lint the whole project"
+run = "npm run lint"
+
+[tasks."lint:fix"]
+description = "Lint the whole project and fix what can be fixed"
+run = "npm run lint -- --fix"
+
+[tasks."lint:staged"]
+description = "Lint and fix the files passed as arguments"
+# For the pre-commit hook. mise appends trailing arguments to the command.
+run = "npx eslint --fix --no-warn-ignored"
+
+[tasks.typecheck]
+description = "Check the types of the pages, components, data and tests"
+run = "npm run typecheck"
+
+[tasks.test]
+description = "Run the unit tests: no build, no browser, in seconds"
+run = "npm test"
+
+[tasks.e2e]
+description = "Build the site and run the browser tests on it"
+run = ["npm run build", "npm run e2e"]
+
+[tasks.build]
+description = "Build the site into dist/ without publishing it"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the built site on http://localhost:4321"
+raw = true
+run = "npm run preview"
+
+[tasks.ci]
+description = "Run locally what CI runs"
+run = ["npm run lint", "npm run typecheck", "npm test", "npm run build", "npm run e2e"]

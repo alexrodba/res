@@ -1,0 +1,17 @@
+min_version: 2.0.0
+
+pre-commit:
+  skip:
+    - merge
+    - rebase
+  jobs:
+    - name: lint
+      glob: '*.{astro,mjs,ts}'
+      run: mise run lint:staged {staged_files}
+      stage_fixed: true
+
+pre-push:
+  jobs:
+    # The build and the browser tests stay in CI, which runs on every pull request.
+    - name: test
+      run: mise run test
