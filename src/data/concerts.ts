@@ -1,4 +1,4 @@
-export interface Concert {
+export type Concert = {
   /** ISO date 'YYYY-MM-DD'. Used to sort and to split past vs. upcoming at build time. */
   date: string;
   /** Venue name, e.g. 'Bar Ceferino'. Optional — the earliest gigs are only recorded by town. */
@@ -17,7 +17,7 @@ export interface Concert {
   videoUrl?: string;
   /** Optional tickets link (upcoming concerts). */
   ticketsUrl?: string;
-}
+};
 
 // Nothing booked ahead right now, so /concerts renders the "cap concert a la
 // vista" state above the history below.
@@ -103,25 +103,3 @@ export const concerts: Concert[] = [
     ],
   },
 ];
-
-const startOfToday = (): Date => {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-};
-
-/** Concerts on or after today, soonest first. */
-export function upcomingConcerts(): Concert[] {
-  const today = startOfToday();
-  return concerts
-    .filter((c) => new Date(c.date) >= today)
-    .sort((a, b) => +new Date(a.date) - +new Date(b.date));
-}
-
-/** Concerts before today, most recent first. */
-export function pastConcerts(): Concert[] {
-  const today = startOfToday();
-  return concerts
-    .filter((c) => new Date(c.date) < today)
-    .sort((a, b) => +new Date(b.date) - +new Date(a.date));
-}

@@ -1,5 +1,7 @@
 ---
+import { band } from '../data/band';
 import { withBase } from '../lib/base';
+
 const year = new Date().getFullYear();
 ---
 
@@ -15,9 +17,9 @@ const year = new Date().getFullYear();
       />
     </div>
     <div class="footer-socials">
-      <a href="https://www.instagram.com/res_punk/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://open.spotify.com/artist/5TGsKoYoodgc42udARkKA4" target="_blank" rel="noopener">Spotify</a>
-      <a href="https://resbcn.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
+      <a href={band.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={band.spotify} target="_blank" rel="noopener">Spotify</a>
+      <a href={band.bandcamp} target="_blank" rel="noopener">Bandcamp</a>
     </div>
   </div>
   <div class="footer-bottom">

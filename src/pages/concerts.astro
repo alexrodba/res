@@ -1,17 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ConcertList from '../components/ConcertList.astro';
+import NoConcerts from '../components/NoConcerts.astro';
 import PastConcerts from '../components/PastConcerts.astro';
-import { upcomingConcerts, pastConcerts } from '../data/concerts';
+import { concerts } from '../data/concerts';
+import { pages } from '../data/pages';
+import { pastConcerts, upcomingConcerts } from '../lib/concerts';
 
-const upcoming = upcomingConcerts();
-const past = pastConcerts();
-
-const description =
-  "Concerts de No som RES!, punk rock en català des de Barcelona. Les properes dates i l'historial de concerts des del 2021.";
+const now = new Date();
+const upcoming = upcomingConcerts(concerts, now);
+const past = pastConcerts(concerts, now);
 ---
 
-<Layout title="Concerts" description={description}>
+<Layout title={pages.concerts.title} description={pages.concerts.description}>
   <div class="page-wrap">
     <h1 class="page-title">Concerts</h1>
 
@@ -21,14 +22,7 @@ const description =
         <ConcertList concerts={upcoming} />
       </section>
     ) : (
-      <div class="concert-empty">
-        <div class="concert-empty-title">Ara mateix,<br><em>cap concert</em> a la vista.</div>
-        <p class="concert-empty-text">Estem tancats a les nostres respectives cases gestionant vides complicades. Les properes dates apareixeran aquí algun dia. Segueix-nos per no perdre-te'n cap.</p>
-        <div class="concert-empty-cta">
-          <a href="https://www.instagram.com/res_punk/" target="_blank" rel="noopener" class="btn btn-fill">Segueix-nos a Instagram</a>
-          <a href="https://open.spotify.com/artist/5TGsKoYoodgc42udARkKA4?si=xCq32A21QwKl8XnxhPct8w" target="_blank" rel="noopener" class="btn btn-outline">Escolta'ns a Spotify</a>
-        </div>
-      </div>
+      <NoConcerts />
     )}
 
     {past.length > 0 && (

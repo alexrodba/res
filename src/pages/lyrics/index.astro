@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { albums } from '../../data/albums';
+import { pages } from '../../data/pages';
 import { withBase } from '../../lib/base';
 
 const allLyrics = await getCollection('lyrics');
@@ -17,12 +18,9 @@ for (const album of albums) {
   });
   byAlbum.set(album.name, songs);
 }
-
-const description =
-  'Totes les lletres de No som RES!, cançó per cançó, dels àlbums «Sou tots uns fills de puta» (2022) i «Les teves merdes» (2023).';
 ---
 
-<Layout title="Lletres" description={description}>
+<Layout title={pages.lyrics.title} description={pages.lyrics.description}>
   <div class="page-wrap">
     <h1 class="page-title">Lletres</h1>
 
@@ -31,7 +29,7 @@ const description =
       return (
         <>
           <div class="lyrics-album-header" style={ai > 0 ? 'margin-top:60px;' : ''}>
-            <span class="lyrics-album-title">{album.name}</span>
+            <h2 class="lyrics-album-title">{album.name}</h2>
             <span class="lyrics-album-year">{album.year}</span>
           </div>
           <div class="lyrics-grid">

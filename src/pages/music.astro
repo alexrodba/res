@@ -1,62 +1,64 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { albums } from '../data/albums';
+import { albums, type Album } from '../data/albums';
+import { band } from '../data/band';
+import { pages } from '../data/pages';
 import { withBase } from '../lib/base';
+import { findLyric } from '../lib/lyrics';
+import { bandReference } from '../lib/structured-data';
+import { absoluteUrl } from '../lib/urls';
 
 // `albums` is ordered newest-first for display, so the release ordinal has to
 // come from the year — not the array index, which would call the 2023 record
 // the first album.
 const byYear = [...albums].sort((a, b) => a.year - b.year);
 const ORDINALS = ['Primer', 'Segon', 'Tercer', 'Quart', 'Cinquè'];
-const releaseOrdinal = (album: (typeof albums)[number]) => {
+const releaseOrdinal = (album: Album) => {
   const n = byYear.findIndex((a) => a.year === album.year && a.name === album.name);
   return ORDINALS[n] ?? `${n + 1}è`;
 };
-
-const description =
-  "Els discos de No som RES!: «Sou tots uns fills de puta» (2022) i «Les teves merdes» (2023). Punk rock en català, escolta'ls a Spotify i Bandcamp.";
 
 // Track titles are matched to their lyrics page so the discography schema links
 // out to the actual words rather than being a bare list of names.
 const allLyrics = await getCollection('lyrics');
 const lyricUrlFor = (song: string) => {
-  const match = allLyrics.find((l) => l.data.title === song);
-  return match ? new URL(withBase(`/lyrics/${match.id}`), Astro.site).href : undefined;
+  const lyric = findLyric(allLyrics, song);
+  return lyric && absoluteUrl(`/lyrics/${lyric.id}`);
 };
-
-const BAND = { '@type': 'MusicGroup', name: 'No som RES!', url: new URL('/', Astro.site).href };
 
 // One MusicAlbum per record, with the full tracklist — this is the page search
 // engines and AI answers should be reading the discography off.
 const schema = albums.map((album) => ({
-  '@context': 'https://schema.org',
   '@type': 'MusicAlbum',
   name: album.name,
-  byArtist: BAND,
+  byArtist: bandReference,
   datePublished: String(album.year),
   numTracks: album.songs.length,
   genre: 'Punk rock',
   inLanguage: 'ca',
   url: `https://open.spotify.com/album/${album.spotifyId}`,
-  image: new URL(withBase(album.cover), Astro.site).href,
-  sameAs: ['https://resbcn.bandcamp.com'],
+  image: absoluteUrl(album.cover),
+  sameAs: [band.bandcamp],
   albumProductionType: 'https://schema.org/StudioAlbum',
   albumReleaseType: 'https://schema.org/AlbumRelease',
-  track: album.songs.map((song, i) => ({
-    '@type': 'MusicRecording',
-    name: song,
-    position: i + 1,
-    byArtist: BAND,
-    inAlbum: { '@type': 'MusicAlbum', name: album.name },
-    ...(lyricUrlFor(song) ? { url: lyricUrlFor(song) } : {}),
-  })),
+  track: album.songs.map((song, i) => {
+    const url = lyricUrlFor(song);
+    return {
+      '@type': 'MusicRecording',
+      name: song,
+      position: i + 1,
+      byArtist: bandReference,
+      inAlbum: { '@type': 'MusicAlbum', name: album.name },
+      ...(url ? { url } : {}),
+    };
+  }),
 }));
 ---
 
 <Layout
-  title="Música"
-  description={description}
+  title={pages.music.title}
+  description={pages.music.description}
   schema={schema}
   ogImage="/og/music.jpg"
   ogImageAlt="Les portades dels dos àlbums de No som RES!: «Sou tots uns fills de puta» (2022) i «Les teves merdes» (2023)."
@@ -82,17 +84,17 @@ const schema = albums.map((album) => ({
                 <div class="a-ttl">{album.name}</div>
                 <div class="a-lnks">
                   <a href={`https://open.spotify.com/album/${album.spotifyId}`} target="_blank" rel="noopener" class="a-lnk">Spotify</a>
-                  <a href="https://resbcn.bandcamp.com" target="_blank" rel="noopener" class="a-lnk">Bandcamp</a>
+                  <a href={band.bandcamp} target="_blank" rel="noopener" class="a-lnk">Bandcamp</a>
                 </div>
               </div>
             </div>
           </div>
           <div class="album-info">
             <span class="a-yr">{album.year}</span>
-            <span class="a-ttl">{album.name}</span>
+            <h2 class="a-ttl">{album.name}</h2>
             <div class="a-lnks">
               <a href={`https://open.spotify.com/album/${album.spotifyId}`} target="_blank" rel="noopener" class="a-lnk">Spotify</a>
-              <a href="https://resbcn.bandcamp.com" target="_blank" rel="noopener" class="a-lnk">Bandcamp</a>
+              <a href={band.bandcamp} target="_blank" rel="noopener" class="a-lnk">Bandcamp</a>
             </div>
           </div>
         </div>

@@ -2,11 +2,12 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { band } from '../data/band';
 import { withBase } from '../lib/base';
+import { pageGraph, type SchemaNode } from '../lib/structured-data';
+import { absoluteUrl } from '../lib/urls';
 
-type Schema = Record<string, unknown>;
-
-interface Props {
+type Props = {
   title?: string;
   description?: string;
   /**
@@ -22,13 +23,12 @@ interface Props {
   ogImageHeight?: number;
   /** Publication date, for og:type="article" pages. */
   publishedTime?: Date;
-  /** One JSON-LD payload or several, rendered as ld+json script tags. */
-  schema?: Schema | Schema[];
+  /** JSON-LD nodes only this page has, added to the graph every page carries. */
+  schema?: SchemaNode[];
   /** Keeps the page out of search results (used by /404). */
   noindex?: boolean;
-}
+};
 
-const SITE_NAME = 'No som RES!';
 const DEFAULT_DESCRIPTION =
   'Pàgina oficial de No som RES!, punk rock de Barcelona en català.';
 const DEFAULT_OG_ALT =
@@ -44,16 +44,16 @@ const {
   ogImageWidth = 1200,
   ogImageHeight = 630,
   publishedTime,
-  schema,
+  schema = [],
   noindex = false,
 } = Astro.props;
 
 // Some post titles already contain the band name ("No som RES! — la refundació"),
 // so only append the suffix when it isn't already there.
 const pageTitle = title
-  ? title.includes(SITE_NAME)
+  ? title.includes(band.name)
     ? title
-    : `${title} — ${SITE_NAME}`
+    : `${title} — ${band.name}`
   : 'No som RES! — Punk Rock Barcelona';
 const socialTitle = ogTitle ?? title ?? 'Punk rock en català des de Barcelona';
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -61,8 +61,8 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 // so a self-referencing canonical there would point at nothing.
 const canonical = noindex ? undefined : pageUrl;
 // Crawlers and chat clients need an absolute image URL, not a site-relative one.
-const ogImageUrl = new URL(withBase(ogImage), Astro.site).href;
-const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const ogImageUrl = absoluteUrl(ogImage);
+const structuredData = noindex ? undefined : pageGraph({ url: pageUrl, title: pageTitle, description }, schema);
 ---
 
 <!doctype html>
@@ -79,7 +79,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:site_name" content={band.name} />
     <meta property="og:locale" content="ca_ES" />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
@@ -98,13 +98,12 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {structuredData && <script is:inline type="application/ld+json" set:html={structuredData} />}
   </head>
   <body>
+    <a href="#contingut" class="skip-link">Salta al contingut</a>
     <Nav />
-    <main>
+    <main id="contingut" tabindex="-1">
       <slot />
     </main>
     <Footer />
