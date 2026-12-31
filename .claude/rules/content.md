@@ -33,4 +33,4 @@ Published words, dates, names, links and credits are facts about the band. Never
 ## Press (`src/data/press.ts`)
 
 - The order in the file is the order on the page. The home page shows the first three.
-- An entry whose `url` is `#` shows "Aviat" instead of a link.
+- An entry whose `url` is `#` has no link to the coverage: a compact row shows "Aviat" and the featured one "Enllaç aviat".

@@ -10,7 +10,7 @@ paths:
 Tests are documentation. Prefer readable over clever.
 
 - `tests/unit/` runs on Vitest, with no build and no browser. `tests/e2e/` runs on Playwright and visits the built site in `dist/`, on a desktop and a mobile screen.
-- `mise run e2e` builds the site first. `PREVIEW_PORT` changes the port, for two checkouts tested at the same time.
+- `mise run e2e` builds the site first. `PREVIEW_PORT` changes the port, for two checkouts tested at the same time. Stop `mise run preview` first: Astro allows one preview server per checkout.
 - Import `test` and `expect` from `tests/e2e/fixtures.ts` in browser tests. It blocks every request that leaves the local server.
 - Write each test as three blocks separated by a blank line: Arrange, Act, Assert.
 - Describe the behaviour in the present tense. Never start a description with "should".

@@ -29,6 +29,8 @@ Other tasks (`mise tasks` lists them all):
 | `mise run preview` | Serves the built site. |
 | `mise run ci` | Runs everything a pull request is checked against. |
 
+Working with Claude Code also needs [jq](https://jqlang.org/), which a hook uses to keep it from reading credential files.
+
 ## Licence
 
 [MIT](LICENSE)

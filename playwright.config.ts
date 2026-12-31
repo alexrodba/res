@@ -20,6 +20,9 @@ export default defineConfig({
   ],
   webServer: {
     command: `npx astro preview --port ${port} --host 127.0.0.1`,
+    // Astro sends the preview server to the background when a coding agent runs it,
+    // and Playwright then reports that it exited early. This keeps it in front.
+    env: { ASTRO_PREVIEW_BACKGROUND: '1' },
     url: origin,
     reuseExistingServer: false,
     timeout: 30_000,

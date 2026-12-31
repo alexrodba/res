@@ -26,6 +26,7 @@ Rules for the content, the site, the tests and the workflows live in `.claude/ru
 ## Entry points
 
 - Install tools with `mise install`. Node is pinned in `.nvmrc` and lefthook in `mise.toml`; never install them another way.
+- The hook in `.claude/hooks/` needs `jq` on the machine. Without it, reading files is blocked.
 - A new clone or worktree needs `mise trust` once.
 - First-time setup: `mise run setup`. Safe to rerun.
 - Development site: `mise run dev`. Built site: `mise run build`, then `mise run preview`. Both on http://localhost:4321.
